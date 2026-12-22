@@ -1,5 +1,7 @@
 # Shadow billing prototype · Stadtwerk Musterstadt (fictional)
 
+**Live demo:** https://shadow-billing-demo.streamlit.app · One-pager: `ONE_PAGER.md` · Decisions and errors: `DEVLOG.md`
+
 Bills 350 residential customers for February 2025 from hourly meter data and real
 day-ahead prices, compares every invoice line with the Stadtwerk's Excel, and gives
 each deviation a root cause and a way to prevent it.
@@ -37,44 +39,21 @@ meter data ────┘                                                ^
 implementation in `generate.py`; the engine never imports it and never reads the
 answer key. `tests/test_billing.py` checks the engine against hand-calculated invoices.
 
-## Run it on Windows (PowerShell)
+## Run it locally
 
-Put the project in its own folder, **not inside another git repository**
-(e.g. `C:\Users\<you>\shadow-billing`).
-
-```powershell
-cd C:\Users\<you>\shadow-billing
+```
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-python scripts\fetch_prices.py        # 1. real prices -> data\prices_DE-LU_2025-02.csv (672 hours expected)
-python scripts\build_dataset.py       # 2. customers, meter data, Stadtwerk Excel, answer key
-python tests\test_billing.py          # 3. hand-calculated checks
-python scripts\score_benchmark.py     # 4. found / missed / false alarms
-streamlit run app.py                  # 5. dashboard at http://localhost:8501
+python scripts/fetch_prices.py      # real day-ahead prices, Feb 2025
+python scripts/build_dataset.py     # fictional customers, meter data, Stadtwerk Excel
+python tests/test_billing.py        # hand-calculated checks
+python scripts/score_benchmark.py   # found / missed / false alarms
+streamlit run app.py
 ```
 
-The dataset is reproducible (fixed random seed). Rerunning step 2 gives the same customers.
-
-## Put it online (Streamlit Community Cloud, free)
-
-Streamlit needs a running Python server, so it does not run on Vercel. Use Streamlit Community Cloud:
-
-1. Commit everything **including `data/`** (the app reads the generated files):
-   ```powershell
-   git init
-   git add .
-   git commit -m "Shadow billing prototype"
-   git branch -M main
-   git remote add origin https://github.com/<you>/shadow-billing.git
-   git push -u origin main
-   ```
-2. Go to https://share.streamlit.io, sign in with GitHub, click **Create app**.
-3. Choose the repo, branch `main`, main file `app.py`, pick an app URL, click **Deploy**.
-4. Result: `https://<name>.streamlit.app`. For a private repo, invite the reviewers by email under the app's sharing settings.
-
-Optional: point a subdomain at it with a redirect on Vercel; Community Cloud itself does not serve custom domains.
+The data is already in `data/`, so `streamlit run app.py` works straight away; the scripts rebuild it from scratch. Fixed random seed, so the result is reproducible.
 
 ## Planted issues (31 of 350 customers)
 
