@@ -1,0 +1,16 @@
+{
+  "source": "Energy-Charts API (Fraunhofer ISE), https://api.energy-charts.info/price",
+  "data_owner": "Bundesnetzagentur | SMARD.de",
+  "license": "CC BY 4.0",
+  "bidding_zone": "DE-LU",
+  "unit": "EUR / MWh",
+  "period_local": "2025-02",
+  "timezone": "Europe/Berlin",
+  "hours": 672,
+  "expected_hours": 672,
+  "values_per_hour": [
+    1
+  ],
+  "fetched_at_utc": "2026-12-21T18:51:16+00:00",
+  "note": "Wholesale day-ahead prices, not end-customer prices."
+}

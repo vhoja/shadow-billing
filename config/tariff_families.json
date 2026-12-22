@@ -1,0 +1,36 @@
+{
+  "_note": "Tariff families are PRODUCT (code, tested once). Their parameters are CONFIGURATION (per customer, no code). All prices are the supplier energy component in ct/kWh net of VAT; grid fees, levies, tax and metering are added from regulated_components.json. Values are SIMULATED.",
+  "families": {
+    "FIX": {
+      "label": "Fixed price",
+      "formula": "energy = energy_ct",
+      "parameters": ["energy_ct", "base_fee_eur"]
+    },
+    "DYN": {
+      "label": "Dynamic (day-ahead + markup)",
+      "formula": "energy[h] = spot_ct[h] + markup_ct",
+      "parameters": ["markup_ct", "base_fee_eur"]
+    },
+    "DYN_CAP": {
+      "label": "Dynamic with price cap",
+      "formula": "energy[h] = min(spot_ct[h] + markup_ct, cap_ct)",
+      "parameters": ["markup_ct", "cap_ct", "base_fee_eur"]
+    },
+    "TOU": {
+      "label": "Time of use (HT/NT)",
+      "formula": "energy[h] = ht_ct on weekdays from ht_start to ht_end, else nt_ct",
+      "parameters": ["ht_ct", "nt_ct", "ht_start", "ht_end", "base_fee_eur"]
+    },
+    "HYBRID": {
+      "label": "Hybrid (share fixed, rest dynamic)",
+      "formula": "energy[h] = fixed_share * energy_ct + (1 - fixed_share) * (spot_ct[h] + markup_ct)",
+      "parameters": ["fixed_share", "energy_ct", "markup_ct", "base_fee_eur"]
+    }
+  },
+  "default_tariff": {
+    "_note": "The Stadtwerk's standard fixed tariff (Grundversorgung). Used to test the hypothesis 'customer was billed on the wrong tariff'.",
+    "family": "FIX",
+    "energy_ct": 19.50,
+    "base_fee_eur": 9.90
+  }
+}

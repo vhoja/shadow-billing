@@ -1,0 +1,26 @@
+{
+  "_note": "SIMULATED values for a fictional Stadtwerk. They approximate German 2025 household price components so the prototype looks realistic, but they are not an official tariff sheet. Verify every value before any real use.",
+  "period": "2025-02",
+  "vat_rate": 0.19,
+  "levies_and_tax_ct_per_kwh": {
+    "stromsteuer": 2.05,
+    "kwkg_umlage": 0.277,
+    "offshore_netzumlage": 0.816,
+    "par19_stromnev_umlage": 1.558
+  },
+  "metering_eur_per_month": 2.50,
+  "grid_areas": {
+    "NETZ_NORD": {
+      "name": "Netzgebiet Nord (fictional)",
+      "grid_energy_ct_per_kwh": 9.10,
+      "grid_base_eur_per_month": 5.50,
+      "concession_ct_per_kwh": 1.99
+    },
+    "NETZ_SUED": {
+      "name": "Netzgebiet Sued (fictional)",
+      "grid_energy_ct_per_kwh": 10.40,
+      "grid_base_eur_per_month": 6.20,
+      "concession_ct_per_kwh": 1.59
+    }
+  }
+}
