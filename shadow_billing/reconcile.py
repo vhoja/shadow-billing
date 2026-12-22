@@ -104,7 +104,7 @@ def classify(contract: dict, eng: dict, xl: dict, hours_clean: pd.DataFrame, hou
     if contract["family"] != "FIX" or contract.get("energy_ct") != d["energy_ct"]:
         ok, _ = matches({"family": "FIX", "energy_ct": d["energy_ct"], "base_fee_eur": d["base_fee_eur"]})
         if ok:
-            return "WRONG_TARIFF", (f"Contract is {contract['family']}, but Excel reproduces exactly on the default "
+            return "WRONG_TARIFF", (f"Contract is {contract['family']}, but Excel reproduces, within rounding, on the default "
                                     f"fixed tariff ({d['energy_ct']} ct/kWh, base fee {d['base_fee_eur']} EUR).")
 
     # 4. Base fee missing

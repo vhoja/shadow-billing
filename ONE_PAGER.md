@@ -6,7 +6,7 @@
 |---|---|---|---|
 | invoices match the Stadtwerk's Excel, line by line | planted errors found, right cause, no false alarms | over- and underbilled by the Excel in one month | price gap between EV owners who shift and who don't |
 
-**What the prototype shows.** 350 households, 5 tariff families, real February 2025 day-ahead prices (DE-LU). The engine bills every customer from raw meter data and compares each invoice line with the Excel. For 30 of the 31 deviations it names a cause that, recomputed, reproduces the Excel amount exactly, from duplicate meter hours to an outdated markup. The last one, a manual edit, stays **"unexplained" on purpose**: the tool does not invent causes.
+**What the prototype shows.** 350 households, 5 tariff families, real February 2025 day-ahead prices (DE-LU). The engine bills every customer from raw meter data and compares each invoice line with the Excel. For 30 of the 31 deviations it names a cause that, recomputed, reproduces the Excel amount to the cent, within rounding, from duplicate meter hours to an outdated markup. The last one, a manual edit, stays **"unexplained" on purpose**: the tool does not invent causes.
 
 ## 1 · Product: build once, sell to every Stadtwerk
 - **Tariff family library** with versioned parameters (valid-from dates). The 350 "individual formulas" are 5 structures with different numbers.
