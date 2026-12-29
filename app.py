@@ -45,14 +45,18 @@ st.info(
     icon="ℹ️",
 )
 
-over = dev.loc[dev["delta_eur"] > 0, "delta_eur"].sum()
-under = dev.loc[dev["delta_eur"] < 0, "delta_eur"].sum()
-k = st.columns(5)
+# Bills with missing meter hours are not Excel errors: the engine cannot confirm them yet.
+gaps = dev[dev["class"] == "DATA_GAP"]
+billed = dev[dev["class"] != "DATA_GAP"]
+over = billed.loc[billed["delta_eur"] > 0, "delta_eur"].sum()
+under = billed.loc[billed["delta_eur"] < 0, "delta_eur"].sum()
+k = st.columns(6)
 k[0].metric("Customers", len(res))
 k[1].metric("Match the Excel", int((res["status"] == "OK").sum()))
 k[2].metric("Deviations", len(dev), f"{len(dev) / len(res):.0%} of customers", delta_color="off")
 k[3].metric("Overbilled in Excel", f"€ {over:,.2f}")
 k[4].metric("Underbilled in Excel", f"€ {abs(under):,.2f}")
+k[5].metric("Not confirmed (meter gaps)", f"€ {gaps['delta_eur'].abs().sum():,.2f}", f"{len(gaps)} bills", delta_color="off")
 
 tabs = st.tabs(["Overview", "Deviations", "Customer invoice", "Data quality", "Prices", "Flex insight", "Benchmark check"])
 
